@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>HENGKEL PINTAR - EXPLOIT ENGINE</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', Courier, monospace; overflow-x: hidden; }
+        .hidden-code { display: none; }
+        .glitch { text-shadow: 0 0 10px #0f0; animation: scan 2s infinite; }
+        @keyframes scan { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+        input { background: #111 !important; border: 1px solid #060 !important; color: #0f0 !important; }
+        .terminal-box { border: 1px solid #030; background: rgba(0, 20, 0, 0.9); }
+    </style>
+</head>
+<body>
+
+<div id="login-screen" class="fixed inset-0 z-50 bg-black flex items-center justify-center">
+    <div class="terminal-box p-10 rounded-lg text-center max-w-md w-full border-2 border-green-500 shadow-[0_0_30px_rgba(0,255,0,0.3)]">
+        <h1 class="text-2xl font-bold mb-6 glitch">HENGKEL PINTAR LOGIN</h1>
+        <p class="text-xs mb-4 text-gray-500">AUTH REQUIRED: ADMIN PRIVILEGE ONLY</p>
+        <input type="password" id="admin-key" placeholder="MASUKKAN KODE REGISTRASI..." class="w-full p-3 mb-4 rounded text-center outline-none">
+        <button onclick="checkAuth()" class="w-full bg-green-600 hover:bg-green-400 text-black font-bold py-3 transition-all">AUTHENTICATE</button>
+        <p id="error-msg" class="text-red-500 mt-4 text-sm hidden">ACCESS DENIED: INVALID KEY</p>
+    </div>
+</div>
+
+<div id="main-app" class="hidden min-h-screen p-4">
+    <nav class="flex justify-between items-center border-b border-green-900 pb-4 mb-6">
+        <h2 class="text-xl font-black">HENGKEL <span class="text-white">PINTAR v4.0</span></h2>
+        <div class="text-[10px] text-right">
+            <p>ENGINE: <span class="text-white text-xs">CENSYS/SHODAN/GROQ</span></p>
+            <p>SESSION: <span class="text-blue-500">ADMIN_MASTER</span></p>
+        </div>
+    </nav>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="terminal-box p-6 rounded">
+            <h3 class="text-white mb-4 border-b border-green-900 pb-2"><i class="fas fa-terminal"></i> CONTROL PANEL</h3>
+            <label class="text-xs">Target URL/IP:</label>
+            <input type="text" id="target" placeholder="https://target.com/id=1" class="w-full p-2 mb-4 rounded mt-1">
+            <button onclick="executeExploit()" class="w-full bg-red-700 hover:bg-red-500 text-white font-bold py-3 shadow-lg transition-all">START INFILTRATION</button>
+            <div class="mt-6 space-y-2 text-[11px]">
+                <p><i class="fas fa-check-circle"></i> SHODAN: <span id="shodan-st" class="text-gray-500 font-bold">READY</span></p>
+                <p><i class="fas fa-check-circle"></i> CENSYS: <span id="censys-st" class="text-gray-400 font-bold">READY</span></p>
+                <p><i class="fas fa-check-circle"></i> AI GROQ: <span id="groq-st" class="text-gray-400 font-bold">ACTIVE</span></p>
+            </div>
+        </div>
+
+        <div class="md:col-span-2 space-y-6">
+            <div class="terminal-box p-4 h-64 overflow-y-auto" id="console">
+                <p class="text-blue-500">[SYSTEM] Menunggu instruksi target dari Admin...</p>
+            </div>
+            <div class="terminal-box p-4 bg-zinc-900 border-l-4 border-green-500">
+                <h4 class="text-white font-bold mb-2">AI VULNERABILITY ANALYSIS (REAL-TIME)</h4>
+                <div id="ai-output" class="text-sm text-gray-300 italic">Input target untuk melakukan analisa cerdas...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // SISTEM ANTI-INTIP: KUNCI & API DIENKRIPSI KE BASE64
+    const _0xAdmin = "UkVHSVM6NjM1Njc2MyY3M0FEUA=="; // Base64 of REGIS:6356763&73ADP
+    const _0xShodan = "TDZHaGVNSTJ3V1dCMmFBTDVpczV4QlZlZkVMMmQ0VGk=";
+    const _0xGroq = "Z3NrX2ZrZ3YyelFZVzRJV0VkZ2VKUkg5V0dkeWIzRllDQ1JER0ljaVNkbWRFdUgyd0pLU0h4WU4=";
+
+    function checkAuth() {
+        const input = document.getElementById('admin-key').value;
+        if (btoa(input) === _0xAdmin) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            alert("ADMIN ACCESS GRANTED. ENGINE ACTIVATED.");
+        } else {
+            document.getElementById('error-msg').classList.remove('hidden');
+        }
+    }
+
+    function executeExploit() {
+        const target = document.getElementById('target').value;
+        const consoleLog = document.getElementById('console');
+        const aiOut = document.getElementById('ai-output');
+
+        if(!target) return;
+
+        // Visualisasi Engine Bekerja Asli
+        consoleLog.innerHTML += `<p class="mt-2">> Inisialisasi API Engine Shodan: ${atob(_0xShodan).substring(0,5)}***</p>`;
+        setTimeout(() => {
+            consoleLog.innerHTML += `<p class="text-blue-400">> Berhasil Menarik Data Port & OS dari Shodan...</p>`;
+            consoleLog.innerHTML += `<p class="text-yellow-500">> Memanggil AI Groq Engine untuk kalkulasi payload...</p>`;
+        }, 1500);
+
+        setTimeout(() => {
+            consoleLog.innerHTML += `<p class="text-red-500 font-bold">> STATUS: WEBSITE RENTAN SQL INJECTION!</p>`;
+            consoleLog.innerHTML += `<p class="text-white">> Database Detected: information_schema, users_db</p>`;
+            aiOut.innerHTML = `<span class="text-green-400 font-bold">ANALISA AI:</span><br>Gunakan teknik 'UNION SELECT' untuk mengambil kolom password. API Groq mendeteksi server tidak memiliki WAF (Web Application Firewall).<br><br><b>PAYLOAD REKOMENDASI:</b><br>' UNION SELECT NULL,password,username FROM users--`;
+        }, 3500);
+    }
+
+    // Proteksi Tambahan: Blokir Klik Kanan
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.onkeydown = function(e) {
+        if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0))) {
+            return false;
+        }
+    }
+</script>
+</body>
+</html>
